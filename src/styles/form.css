@@ -1,0 +1,200 @@
+/* ============================== */
+/*          MODAL BASE            */
+/* ============================== */
+
+.modal-toggle {
+    display: none;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s ease;
+    z-index: 999;
+    padding: 1rem;
+}
+
+.modal-toggle:checked ~ .modal-overlay {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-bg {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+}
+
+/* ============================== */
+/*            MODAL BOX           */
+/* ============================== */
+
+.modal-box {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 32rem;
+    background: var(--background-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 0 40px rgba(0,0,0,0.3);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: .3s ease;
+}
+
+.modal-toggle:checked ~ .modal-overlay .modal-box {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================== */
+/*            TITLES              */
+/* ============================== */
+
+.modal-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.25rem;
+    font-family: "Inter Tight", sans-serif;
+}
+
+.modal-sub {
+    font-size: .95rem;
+    color: var(--content-secondary);
+    margin-bottom: 1.8rem;
+}
+
+/* ============================== */
+/*        INPUT + LABEL           */
+/* ============================== */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; 
+    margin: 1rem
+}
+
+.field label {
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--content-primary);
+}
+
+/* wrapper do input com ícone */
+.inputIconWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.inputIconWrapper img {
+    position: absolute;
+    left: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    opacity: .8;
+}
+
+/* input com padding esquerdo extra para o ícone */
+.inputIconWrapper input {
+    padding-left: 2.5rem;
+}
+
+.fieldFinal { 
+    display: flex;
+    justify-content: space-between;
+}
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    background: var(--background-tertiary);
+    border: 1px solid var(--border-primary);
+    border-radius: .5rem;
+    color: var(--content-primary);
+    font-size: .95rem;
+}
+
+.modal-content textarea {
+    height: 6rem;
+    resize: none;
+}
+
+/* ============================== */
+/*       ACTION BUTTONS           */
+/* ============================== */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.close-btn {
+    padding: .75rem 1.25rem;
+    background: #3a3a3a;
+    border-radius: .5rem;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 600;
+}
+
+.submit-btn {
+    padding: .75rem 1.5rem;
+    background: var(--content-brand);
+    color: #050505;
+    border-radius: .5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ============================== */
+/*         RESPONSIVE             */
+/* ============================== */
+
+@media (max-width: 480px) {
+    .modal-box {
+        padding: 1.4rem;
+    }
+
+    .modal-title {
+        font-size: 1.35rem;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .submit-btn,
+    .close-btn {
+        text-align: center;
+    }
+}
+
+/* Efeito de pressão no botão do modal */
+.submit-btn {
+    transition: 
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+}
+
+.submit-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 0 20px rgba(146, 130, 250, 0.45);
+}

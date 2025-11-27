@@ -1,0 +1,82 @@
+/* Fonte padrão já deve estar importada no global.css:
+Inter + Inter Tight
+*/
+
+/* =============================== */
+/*            TITLES               */
+/* =============================== */
+
+.title {
+    font-family: "Inter Tight", sans-serif;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700; /* Bold */
+    color: var(--content-primary);
+}
+
+/* =============================== */
+/*          PARAGRAPHS             */
+/* =============================== */
+
+.paragraph-medium {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 500; /* Medium */
+    color: var(--content-secondary);
+}
+
+.paragraph-small {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500; /* Medium */
+    color: var(--content-secondary);
+}
+
+/* =============================== */
+/*             LABELS              */
+/* =============================== */
+
+.label-large {
+    font-family: "Inter Tight", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700; /* Bold */
+    color: var(--content-secondary);
+    
+}
+
+.label-medium {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 700; /* Bold */
+    color: var(--content-primary);
+}
+
+.label-small {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700; /* Bold */
+    color: var(--content-primary);
+}
+
+/* =============================== */
+/*              LINK               */
+/* =============================== */
+
+.link {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500; /* Medium */
+    color: var(--content-brand);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.link:hover {
+    opacity: 0.8;
+}

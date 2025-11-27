@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&display=swap');
+
+/*            RESET                */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--background-primary);
+  color: var(--content-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*           COLOR SYSTEM          */
+
+:root {
+  /* ---------- CONTENT ---------- */
+  --content-primary: #ffffff;
+  --content-secondary: #98959d;
+  --content-tertiary: #666666;
+  --content-brand: #9282fa;
+
+  /* ---------- BACKGROUND ---------- */
+  --background-primary: #151515;
+  --background-secondary: #1e1e1e;
+  --background-tertiary: #23242c;
+  --background-brand: #9282fa;
+  --background-highlights: #bdb4fa;
+
+  /* ---------- BORDER ---------- */
+  --border-primary: #3e3c41;
+  --border-secondary: #86818c;
+  --border-brand: #9282fa;
+  --border-divisor: #353339;
+
+  /* ---------- ACCENT ---------- */
+  --accent-blue: #027df0;
+  --accent-blue-light: #16487a;
+  --accent-yellow: #f0dc02;
+  --accent-yellow-light: #756e1b;
+  --accent-orange: #f09102;
+  --accent-orange-light: #75501b;
+
+  
+}
+
+/* =============================== */
+/*            SCROLLBAR            */
+/* =============================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-secondary);
+  border-radius: 4px;
+}
+
+/* =============================== */
+/*             LINKS               */
+/* =============================== */
+
+a {
+  color: var(--content-brand);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* =============================== */
+/*            BUTTONS              */
+/* =============================== */
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--background-primary);
+  background: var(--content-brand);
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.remove-button {
+  all: unset;                /* limpa TUDO que o CSS global aplicou */
+  cursor: pointer;           /* mantém o cursor de clique */
+  color: var(--content-secondary);
+  font-size: 0.875rem;
+  font-family: inherit;
+}
+
+.remove-button:hover {
+  filter: brightness(1.1);
+}
+
+
+/* =============================== */
+/*            INPUTS               */
+/* =============================== */
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--border-primary);
+  background: var(--background-secondary);
+  color: var(--content-primary);
+  outline: none;
+  transition: 0.2s;
+}
+
+input::placeholder {
+  color: var(--content-secondary);
+}
+
+input:focus {
+  border-color: var(--content-brand);
+  background: var(--background-tertiary);
+}
+
+/* =============================== */
+/*            HEADERS              */
+/* =============================== */
+
+h1, h2, h3, h4 {
+  font-family: "Inter Tight", sans-serif;
+  color: var(--content-primary);
+  font-weight: 700;
+}
+
+p {
+  color: var(--content-secondary);
+  line-height: 1.5;
+}
+
+.boxLogo { 
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  background-color: #2e2c30;
+  padding: 0.75rem 1rem;
+  border-bottom-right-radius: 0.75rem;
+
+  height:5rem;
+  width: 12rem;
+  display: flex;
+
+  gap: 0.5rem
+}
+
+/* =============================== */
+/*            CARDS BASE           */
+/* =============================== */
+
+.card {
+  background: var(--background-secondary);
+  border: 1px solid var(--border-primary);
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  transition: 0.2s;
+}
+
+.card:hover {
+  border-color: var(--content-brand);
+}
+
+/* =============================== */
+/*            DIVISORS             */
+/* =============================== */
+
+.divisor {
+  width: 100%;
+  height: 1px;
+  background: var(--border-divisor);
+  margin: 1rem 0;
+}
+
+/* =============================== */
+/*        CONTAINER UTILITY        */
+/* =============================== */
+
+.container {
+  display: flex;
+  max-width: 85.375rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.footer {
+    width: 100%;
+    margin-top: 4rem;
+    padding: 2.5rem 0;
+    border-top: 0.0625rem solid var(--border-divisor);
+    background: var(--background-primary);
+    display: flex;
+    justify-content: center;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 54rem;        /* 864px → responsivo */
+    padding: 0 1.5rem;       /* 24px */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-copy {
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;     /* 14px */
+    color: var(--content-secondary);
+}
+
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;            /* 20px */
+}
+
+.footer-icon img {
+    width: 1.375rem;         /* 22px */
+    height: 1.375rem;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-icon:hover img {
+    opacity: 1;
+    transform: translateY(-0.125rem); /* -2px */
+}
+
+/* Mobile */
+@media (max-width: 37.5rem) { /* 600px */
+    .footer-container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.25rem;
+    }
+
+    .footer-social {
+        gap: 1.5rem;
+    }
+}
+
+
+
+/* =============================== */
+/*     RESPONSIVE TYPOGRAPHY       */
+/* =============================== */
+
+@media (max-width: 1100px) {
+  :root {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
+

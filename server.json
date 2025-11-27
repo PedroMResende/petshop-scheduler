@@ -1,0 +1,40 @@
+{
+  "schedules": [
+    {
+      "id": "1764168562565",
+      "name": "aisjdoisaj",
+      "pet": "oijasiodjsai",
+      "service": "oaisjdioasjdas",
+      "when": "2025-11-26 13:00"
+    },
+    {
+      "id": "1764168979462",
+      "name": "asdasd",
+      "pet": "asdsada",
+      "service": "sdasdas",
+      "when": "2025-11-27 09:00"
+    },
+    {
+      "id": "1764169012943",
+      "name": "asdasd",
+      "pet": "asdasd",
+      "service": "asdasd",
+      "when": "2025-11-26 20:00"
+    },
+    {
+      "id": "1764170517466",
+      "name": "asas",
+      "pet": "asdsa",
+      "service": "asdasdasd",
+      "when": "2025-11-26 14:00"
+    },
+    {
+      "id": "1764174954303",
+      "name": "Pedro Resende",
+      "pet": "Billy Jean",
+      "phoneDigits": "61993368659",
+      "service": "Banho e tosa",
+      "when": "2025-11-26 19:00"
+    }
+  ]
+}

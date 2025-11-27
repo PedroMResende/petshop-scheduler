@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento - Petshop </title>
+</head>
+<body>
+    <div class="container">
+        <div class="boxLogo">
+            <img src="./src/assets/favicon.svg" alt="Logo" class="logo">
+            <h3 class="logo">MUNDO PET</h3>
+        </div>
+        <div class="boxSchedule">
+            <header>
+                <div class="boxHeader">
+                        <div class="boxHeaderWrapper">
+                            <h1 class="title">Sua agenda</h1>
+                            <p class="paragraph-medium">Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+                        </div>
+                        <div class="dateWrapper">
+                            <img src="./src/assets/calendarIcon.svg" alt="calendarIcon" class="dateIcon">
+                            <input type="date" class="dateInput" id="scheduleDate">
+                            <img src="./src/assets/arrowDownIcon.svg" alt="arrowDown" class="arrowIcon">
+                        </div>
+                </div>
+            </header>
+            <!-- MANHÃ -->
+            <section class="scheduleCard morning" id="scheduleCard">
+                <div class="headerCard" id="morningCard">
+                    <div class="headerCardAboveWrapper">
+                        <img src="./src/assets/sunIcon.svg" alt="sunIcon" class="sunIcon">
+                        <h3>Manhã</h3>
+                    </div>
+                    <label class="label-large"> 09h-12h </label>
+                </div>
+                <div class="morningItems"></div>
+                <!-- <div class="belowCardPart">
+                    <div class="belowCardPartWrapper">
+                        <h1 class="label-medium">09:00</h1>
+                        <h2 class="label-small"> Thor </h2>
+                        <h3 class="paragraph-small">/ Fernanda Costa</h3>
+                    </div>
+                    <div>
+                        <h3 class="paragraph-small"> Vacinação</h3>
+                    </div>
+                    <button class="remove-button">
+                        <h3 class="paragraph-small"> Remover Agendamento </h3>
+                    </button>
+                </div> -->
+            </section>
+            <!-- FECHAMENTO MANHÃ -->
+            <!-- TARDE -->
+            <section class="scheduleCard afternoon" id="scheduleCard">
+                <div class="headerCard" id="afternoonCard">
+                    <div class="headerCardAboveWrapper">
+                        <img src="./src/assets/weatherIcon.svg" alt="weatherIcon" class="weatherIcon">
+                        <h3>Tarde</h3>
+                    </div>
+                    <label class="label-large"> 13h-18h </label>
+                </div>
+                <div class="afternoonItems"></div>
+                <!-- <div class="belowCardPart">
+                    <div class="belowCardPartWrapper">
+                        <h1 class="label-medium">09:00</h1>
+                        <h2 class="label-small"> Thor </h2>
+                        <h3 class="paragraph-small">/ Fernanda Costa</h3>
+                    </div>
+                    <div>
+                        <h3 class="paragraph-small"> Vacinação</h3>
+                    </div>
+                    <button class="remove-button">
+                        <h3 class="paragraph-small"> Remover Agendamento </h3>
+                    </button>
+                </div> -->
+            </section>
+            <!-- FECHAMENTO TARDE -->
+            <!-- NOITE -->
+            <section class="scheduleCard night" id="scheduleCard">
+                <div class="headerCard" id="nightCard">
+                    <div class="headerCardAboveWrapper">
+                        <img src="./src/assets/moonIcon.svg" alt="moonIcon" class="moonIcon">
+                        <h3>Noite</h3>
+                    </div>
+                    <label class="label-large"> 19h-21h </label>
+                </div>
+                <div class="nightItems"></div>
+                <!-- <div class="belowCardPart">
+                    <div class="belowCardPartWrapper">
+                        <h1 class="label-medium">09:00</h1>
+                        <h2 class="label-small"> Thor </h2>
+                        <h3 class="paragraph-small">/ Fernanda Costa</h3>
+                    </div>
+                    <div>
+                        <h3 class="paragraph-small"> Vacinação</h3>
+                    </div>
+                    <button class="remove-button">
+                        <h3 class="paragraph-small"> Remover Agendamento </h3>
+                    </button>
+                </div> -->
+            </section>
+            <!-- FECHAMENTO NOITE -->
+        </div>
+        
+        
+    </div>
+    <!-- BOTÃO QUE ABRE O MODAL (substitui o botão atual) -->
+    <label for="openModal" id="scheduleButton">
+        <h1 class="label-large" style="color: #050505;">Novo Agendamento</h1>
+    </label>
+
+    <input type="checkbox" id="openModal" class="modal-toggle">
+
+    <div class="modal-overlay">
+        <label for="openModal" class="modal-bg"></label>
+
+        <div class="modal-box">
+            <h2 class="modal-title">Agende um atendimento</h2>
+            <p class="modal-sub">Preencha os dados do cliente para realizar o agendamento:</p>
+
+            <div class="modal-content">
+                <form>
+                    <div class="field">
+                        <label>Nome do tutor</label>
+
+                        <div class="inputIconWrapper">
+                            <img class="inputIcon" src="./src/assets/usersIcon.svg">
+
+                            <input type="text" placeholder="Helena Souza" id="ownerName" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Nome do pet</label>
+
+                        <div class="inputIconWrapper">
+                            <img class="inputIcon" src="./src/assets/petIcon.svg">
+
+                            <input type="text" placeholder="Tufão" id="petName" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Telefone</label>
+
+                        <div class="inputIconWrapper">
+                            <img class="inputIcon" src="./src/assets/phoneIcon.svg">
+
+                            <input type="text" placeholder="(00) 0 0000 0000" id="ownerNumber" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Descrição do serviço</label>
+                            <textarea name="servicesDescription" id="servicesDescription" placeholder="Banho e tosa (máximo 120 caracteres)" required maxlength="120"></textarea>
+                    </div>
+                    <div class="fieldFinal">
+                        <div class="field">
+                            <label>Data</label>
+                            <input type="date" id="formDate" required>
+                        </div>
+                        <div class="field">
+                            <label>Hora</label>
+                            <input type="time" value="09:00" id="formHour" step="3600" required>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="modal-actions">
+                        <label for="openModal" class="close-btn">Cancelar</label>
+                        <button class="submit-btn" type="submit">Agendar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+<footer class="footer">
+    <div class="footer-container">
+        <p class="footer-copy">© 2025 • Pedro Medeiros Resende</p>
+
+        <div class="footer-social">
+            <a href="https://github.com/PedroMResende" target="_blank" rel="noopener noreferrer" class="footer-icon">
+                <!-- Seu ícone do GitHub aqui -->
+                <img src="./src/assets/githubLogo.svg" alt="GitHub">
+            </a>
+
+            <a href="https://www.linkedin.com/in/pedro-mathdev/" target="_blank" rel="noopener noreferrer" class="footer-icon">
+                <!-- Seu ícone do LinkedIn aqui -->
+                <img src="./src/assets/linkedinLogo.svg" alt="LinkedIn">
+            </a>
+
+            <a href="https://www.instagram.com/pedromresende/" target="_blank" rel="noopener noreferrer" class="footer-icon">
+                <!-- Seu ícone do Instagram aqui -->
+                <img src="./src/assets/instagramLogo.svg" alt="Instagram">
+            </a>
+        </div>
+    </div>
+</footer>
+
+
+</html>

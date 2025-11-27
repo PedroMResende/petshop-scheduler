@@ -1,0 +1,226 @@
+
+.boxHeader { 
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem; 
+    align-items: center;
+    width: 100%;
+}
+
+.boxSchedule { 
+    width: 100%;
+    max-width: 70%;
+    min-height: 48rem;
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 2rem;
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+
+.boxHeaderWrapper { 
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    
+}
+
+.dateWrapper {
+    position: relative;        /* ← ESSENCIAL */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 0.75rem 1rem;
+    width: 14rem;
+    height: 3.25rem;
+
+    background: var(--background-tertiary);
+    border: 1px solid #3E3C41;
+    border-radius: 0.75rem;
+
+    cursor: pointer;
+}
+
+.dateWrapper:hover {
+    border-color: #5a5860;
+}
+.dateIcon {
+    width: 20px;
+    height: 20px;
+}
+
+/* SETA: fixa no canto direito */
+.arrowIcon {
+    position: absolute;
+    right: 1rem;      /* ← alinha certinho dentro do wrapper */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+
+.dateInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--content-secondary, #98959D);
+    font-size: 1rem;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Remove o ícone feio nativo do Chrome */
+.dateInput::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    width: 20px;
+    height: 100%;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.scheduleCard { 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    border-radius: 0.625rem;
+    border-bottom: 1px solid var(--gray-600, #2E2C30);
+    background: var(--background-tertiary);
+    
+}
+
+.headerCard { 
+    display: flex;
+    flex:1; 
+    flex-direction:row;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 0.6px solid #353339;
+}
+
+.headerCardAboveWrapper {
+    display: flex;
+    gap: 0.5rem; 
+}
+
+.belowCardPart {
+    display: flex;
+    padding: 20px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.125rem;
+    align-self: stretch;
+    gap:1rem; 
+    border-bottom: 0.6px solid #353339;
+
+}
+
+.belowCardPartWrapper { 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    ;
+}
+
+.empty-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem
+}
+
+#scheduleButton { 
+    bottom: 2rem;
+    position: fixed;        /* fixa na tela */
+    bottom: 8rem;           /* distância do rodapé */
+    right: 2rem;            /* distância da lateral */
+    
+    display: inline-flex;
+    height: 3rem;
+    padding: 0.75rem 1.5rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    border-radius: 0.5rem;
+    background: var(--content-brand);
+    box-shadow: 0 0 2.5rem rgba(146, 130, 250, 0.30);
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+@media (max-width: 600px) {
+#scheduleButton {
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    bottom: 10rem;
+    width: 100%;
+}
+}
+
+/* ===========================
+    CORREÇÕES RÁPIDAS (COLAR)
+   =========================== */
+
+/* Evita scroll horizontal indesejado */
+html, body {
+    overflow-x: hidden;
+}
+
+/* Garante que flex children possam encolher e o texto quebre corretamente */
+#belowCardPart, .belowCardPart, #belowCardPartWrapper, .belowCardPartWrapper {
+  min-width: 0; /* essencial para que flex-shrink funcione */
+}
+
+#belowCardPart h1, #belowCardPart h2, #belowCardPart h3,
+.belowCardPart h1, .belowCardPart h2, .belowCardPart h3 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Logo: garantir visibilidade em telas pequenas */
+.boxLogo {
+    position: fixed;
+    left: 0.5rem;    /* melhora espaçamento nas bordas pequenas */
+    top: 0.5rem;
+    width: calc(min(12rem, 40%)); /* reduz quando a tela for bem pequena */
+    max-width: 12rem;
+}
+
+/* Box schedule responsivo: reduzir padding em telas pequenas */
+.boxSchedule {
+    padding: 3rem;
+}
+
+#scheduleButton {
+    transition: 
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+}
+
+#scheduleButton:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+#scheduleButton:active {
+    transform: scale(0.92);
+    box-shadow: 0 0 20px rgba(146, 130, 250, 0.45);
+}
